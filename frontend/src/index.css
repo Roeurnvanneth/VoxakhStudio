@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Eye-Care Soft Dark Mode (Default) */
+:root,
+[data-theme="dark"] {
+  --bg-main: #121417;
+  --bg-panel: #1b1f24;
+  --bg-elevated: #22272e;
+  --border-color: #2b313b;
+  --text-primary: #e6edf3;
+  --text-secondary: #9ba3b0;
+  --slider-track: #2b313b;
+  --table-row-hover: #21262d;
+  --input-bg: #15181c;
+}
+
+/* Warm Light Mode for bright daylight */
+[data-theme="light"] {
+  --bg-main: #f8f9fa;
+  --bg-panel: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --border-color: #e2e8f0;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --slider-track: #cbd5e1;
+  --table-row-hover: #f8fafc;
+  --input-bg: #f8fafc;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: "Kantumruy Pro", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Eye-Comfort Range Slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--slider-track);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #10b981;
+  border: 2px solid var(--bg-panel);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #10b981;
+  border: 2px solid var(--bg-panel);
+  cursor: pointer;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}

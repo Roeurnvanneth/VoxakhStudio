@@ -1,0 +1,55 @@
+{
+  "name": "voxakh-studio-desktop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "VoxaKH Studio — AI Drama Video Translation, Khmer Voiceover & Movie Recap Desktop App",
+  "main": "electron/main.js",
+  "scripts": {
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "backend:dev": "python -m uvicorn app.main:app --host 127.0.0.1 --port 8000",
+    "electron:dev": "concurrently -k \"npm --prefix frontend run dev\" \"wait-on http://127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "electron:build": "npm --prefix frontend run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.voxakh.studio",
+    "productName": "VoxaKH Studio",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!storage/uploads/*",
+          "!storage/audio/*",
+          "!storage/renders/*",
+          "!storage/subtitles/*",
+          "!**/__pycache__/**"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.2"
+  }
+}

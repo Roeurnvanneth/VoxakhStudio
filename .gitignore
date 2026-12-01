@@ -1,0 +1,15 @@
+.env
+backend/.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+dist-electron/
+frontend/dist/
+backend/storage/license_cache.json
+backend/storage/uploads/*
+backend/storage/audio/*
+backend/storage/subtitles/*
+backend/storage/renders/*
+!backend/storage/*/.gitkeep
